@@ -5,6 +5,7 @@ import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CategoryService
@@ -15,6 +16,10 @@ public class CategoryService
     {
         this.categoryRepository = categoryRepository;
     }
+
+//    public Optional<Category> searchBy(String customerId){
+//        return orderRepository.findByCustomerId(customerId);
+//    }
 
     public List<Category> getAllCategories()
     {
