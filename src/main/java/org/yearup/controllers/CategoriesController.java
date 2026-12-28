@@ -9,6 +9,7 @@ import org.yearup.service.CategoryService;
 import org.yearup.service.ProductService;
 
 import java.util.List;
+import java.util.Optional;
 
 // add the annotations to make this a REST controller
 @RestController
@@ -22,29 +23,33 @@ public class CategoriesController
     private CategoryService categoryService;
     private ProductService productService;
 
-
+    // create an Autowired constructor to inject the categoryService and productService
+    @Autowired
     public CategoriesController(CategoryService categoryService, ProductService productService) {
         this.categoryService = categoryService;
         this.productService = productService;
     }
-
-    // create an Autowired constructor to inject the categoryService and productService
-    @Autowired
-
 
     // add the appropriate annotation for a get action
     @GetMapping
     public List<Category> getAll()
     {
         // find and return all categories
-        return null;
+        return categoryService.getAllCategories();
     }
 
     // add the appropriate annotation for a get action
-    public Category getById(@PathVariable int id)
+    @GetMapping("/{id}")
+    public ResponseEntity<Category> getById(@PathVariable int id)
     {
         // get the category by id
-        return null;
+        Category category = categoryService.getById(id);
+
+        if (category!=null) {
+            return ResponseEntity.ok(category);
+        }
+
+        return ResponseEntity.notFound().build();
     }
 
     // the url to return all products in category 1 would look like this
