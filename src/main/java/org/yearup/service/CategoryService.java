@@ -49,14 +49,11 @@ public class CategoryService
     public void delete(int categoryId)
     {
         // delete category
+        categoryRepository.deleteById(categoryId);
     }
 
     public boolean categoryExists(int id){
         return categoryRepository.existsById(id);
     }
 
-    public Category updateCategory(int categoryId, Category category) {
-        category.setCategoryId(categoryId);
-        return categoryRepository.save(category);
-    }
 }
