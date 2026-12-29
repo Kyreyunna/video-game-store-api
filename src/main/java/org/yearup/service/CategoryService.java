@@ -42,11 +42,21 @@ public class CategoryService
     public Category update(int categoryId, Category category)
     {
         // update category and return the updated category
-        return null;
+        category.setCategoryId(categoryId);
+        return categoryRepository.save(category);
     }
 
     public void delete(int categoryId)
     {
         // delete category
+    }
+
+    public boolean categoryExists(int id){
+        return categoryRepository.existsById(id);
+    }
+
+    public Category updateCategory(int categoryId, Category category) {
+        category.setCategoryId(categoryId);
+        return categoryRepository.save(category);
     }
 }
