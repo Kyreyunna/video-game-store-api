@@ -41,7 +41,7 @@ public class Product
     {
     }
 
-    public Product(int productId, String name, BigDecimal price, int categoryId, String description, String subCategory, int stock, boolean isFeatured, String imageUrl)
+    public Product(int productId, String name, BigDecimal price, int categoryId, String description, String subCategory, int stock, String imageUrl)
     {
         this.productId = productId;
         this.name = name;
@@ -50,7 +50,7 @@ public class Product
         this.description = description;
         this.subCategory = subCategory;
         this.stock = stock;
-        this.isFeatured = isFeatured;
+//        this.isFeatured = isFeatured;
         this.imageUrl = imageUrl;
     }
 
