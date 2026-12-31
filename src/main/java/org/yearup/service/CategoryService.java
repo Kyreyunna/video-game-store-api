@@ -17,10 +17,6 @@ public class CategoryService
         this.categoryRepository = categoryRepository;
     }
 
-//    public Optional<Category> searchBy(String customerId){
-//        return orderRepository.findByCustomerId(customerId);
-//    }
-
     public List<Category> getAllCategories()
     {
         // get all categories
