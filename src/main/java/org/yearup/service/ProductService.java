@@ -56,7 +56,7 @@ public class ProductService
         existing.setDescription(product.getDescription());
         existing.setSubCategory(product.getSubCategory());
         existing.setFeatured(product.isFeatured());
-        //stock
+        //set stock so that it is saved in the update
         existing.setStock(product.getStock());
         existing.setImageUrl(product.getImageUrl());
         return productRepository.save(existing);
